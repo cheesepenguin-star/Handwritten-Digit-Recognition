@@ -27,7 +27,12 @@
 /notebooks/*
 !/notebooks/review/
 /notebooks/review/*
+!/notebooks/review/00_environment_check.ipynb
+!/notebooks/review/01_data_exploration.ipynb
+!/notebooks/review/02_data_preprocessing.ipynb
+!/notebooks/review/03_model_building.ipynb
 !/notebooks/review/07_model_inference.ipynb
+!/notebooks/review/08_handwriting_recognition.ipynb
 
 !/results/
 /results/*

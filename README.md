@@ -70,6 +70,30 @@ python main.py --image examples/9.png --threshold 0.99
 示例应预测为 **9**，最大 softmax 概率约 **97.60%**。默认阈值 0.95 时显示“自动识别”，调至 0.99 时显示“人工审核”。阈值只影响提示。图片路径相对当前工作目录解析，权重始终从项目的 [checkpoints/mlp_epoch10.pth](checkpoints/mlp_epoch10.pth) 加载。单图推理不需要下载 MNIST。
 
 目前只验证过[这一张个人手写样本](examples/9.png)。输入约定为白底深色的单个数字。程序转灰度、反色、裁剪、加粗、按比例缩放至长边 20 像素，再填充到 28 × 28 并将灰度重心移至 (14, 14)。
+
+## Notebook 导航
+
+想看模型如何从搭建走到误判分析，可以从 **03** 开始。想先了解数据怎样进入模型，可以按下表顺序阅读。每份 Notebook 都可以独立打开，从第一个单元开始运行。
+
+| Notebook | 主要内容 | 阅读时可以关注 |
+|---|---|---|
+| [00 · 环境检查](notebooks/review/00_environment_check.ipynb) | Python、PyTorch、Torchvision 和运行设备 | 没有 CUDA 时如何在 CPU 上运算 |
+| [01 · 数据探索](notebooks/review/01_data_exploration.ipynb) | 原始图片、类别分布、空白图与重复图检查 | 一个样本包含什么，哪些数据问题能从像素中发现 |
+| [02 · 数据预处理](notebooks/review/02_data_preprocessing.ipynb) | 张量转换、训练与验证划分、DataLoader | 如何隔离训练变换、保留最后一批样本 |
+| [03 · 模型搭建、训练记录与验证](notebooks/review/03_model_building.ipynb) | 两种 MLP 写法、训练循环、十轮曲线、分类指标和阈值分析 | 为什么数字 9 容易被误判为 4，置信度与正确率有什么区别 |
+| [07 · 模型推理与对照实验](notebooks/review/07_model_inference.ipynb) | 恢复检查点、反色、右移与居中 | 如何区分正常分类和最小概率探索，比较两个居中目标 |
+| [08 · 个人手写图片识别](notebooks/review/08_handwriting_recognition.ipynb) | 裁剪、加粗、缩放、居中和单图预测 | 分步处理和封装后的输入是否相同 |
+
+**运行方式**　先按上方说明安装项目依赖。只阅读已保存的图表和结果，无需安装额外软件。要运行全部 Notebook，在同一环境中补充以下依赖，然后在支持 Notebook 的编辑器里选用该环境的 Python 内核。
+
+```bash
+python -m pip install ipykernel==7.4.0 matplotlib==3.11.2 pandas==3.1.2
+```
+
+从项目根目录或 `notebooks/review/` 启动内核即可。数据缓存设置见下文。01 和 02 会读取官方测试部分做数据检查，不计算测试准确率。02 中的随机旋转仅用于学习数据变换。
+
+**03 的历史记录与当前评估**　涉及参数更新的原代码以只读代码块保留，十轮训练表来自当时的日志，曲线来自检查点中保存的历史指标。依次运行只会做建模练习和已有权重的评估，不会训练或改写权重。原始记录没有完整保留检查点写入步骤，本次未验证从头训练到保存的完整流程。
+
 ## 复核六组结果
 
 ```bash
