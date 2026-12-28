@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+<title id="title">手写数字右移 3 像素后，居中目标对识别准确率的影响</title>
+<desc id="desc">固定第 10 轮全连接模型，在相同的 6000 张 MNIST 验证图上比较。原图与右移图分别居中到 14 后，准确率均为 92.90%，但后者与原图直接预测相比有八次预测变化。</desc>
+<rect width="1280" height="760" fill="#fff"/>
+<g font-family="Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#162F44" style="font-variant-numeric:tabular-nums">
+<path d="M48 44H95" stroke="#00766D" stroke-width="6"/>
+<text x="110" y="50" fill="#006E66" font-size="18" font-weight="bold" letter-spacing="1.4">MNIST　/　位置偏移实验</text>
+<text x="1230" y="50" fill="#435B70" font-size="18" text-anchor="end">MLP　第 10 轮　 ·　同一批 6,000 张验证图</text>
+<text x="46" y="112" font-size="39" font-weight="700">右移 3 像素后，居中至 14 使准确率恢复到 92.90%</text>
+<text x="48" y="155" font-size="21" fill="#425970">固定模型权重，按灰度重心分别向两个目标平移。横纵坐标使用相同目标值，平移量取整。</text>
+<g fill="#40586E" font-size="18"><text x="48" y="214">输入条件</text><text x="248" y="214">处理方法</text><text x="465" y="214">验证准确率</text><text x="1226" y="214" text-anchor="end">答对数量</text></g>
+<path d="M48 230H1231M48 406H1231M48 582H1231" stroke="#C7D3DC" stroke-width="1.5"/>
+<path d="M465 236V575" stroke="#E0E7EB"/><text x="465" y="608" text-anchor="middle" font-size="16" fill="#4B6276">0%</text>
+<path d="M617.5 236V575" stroke="#E0E7EB"/><text x="617.5" y="608" text-anchor="middle" font-size="16" fill="#4B6276">25%</text>
+<path d="M770 236V575" stroke="#E0E7EB"/><text x="770" y="608" text-anchor="middle" font-size="16" fill="#4B6276">50%</text>
+<path d="M922.5 236V575" stroke="#E0E7EB"/><text x="922.5" y="608" text-anchor="middle" font-size="16" fill="#4B6276">75%</text>
+<path d="M1075 236V575" stroke="#E0E7EB"/><text x="1075" y="608" text-anchor="middle" font-size="16" fill="#4B6276">100%</text>
+<text x="48" y="326" font-size="24" font-weight="700">原图</text><text x="248" y="273" font-size="21">直接预测</text><rect x="465" y="247" rx="4" width="566.690" height="38" fill="#57718B"/><text x="1019.690" y="273" text-anchor="end" fill="white" font-size="21" font-weight="bold">92.90%</text><text x="1226" y="273" text-anchor="end" font-size="21" font-weight="bold">5,574</text>
+<text x="248" y="325" font-size="21">居中至 13.5</text><rect x="465" y="299" rx="4" width="545.035" height="38" fill="#B56125"/><text x="998.035" y="325" text-anchor="end" fill="white" font-size="21" font-weight="bold">89.35%</text><text x="1226" y="325" text-anchor="end" font-size="21" font-weight="bold">5,361</text>
+<text x="248" y="377" font-size="21">居中至 14</text><rect x="465" y="351" rx="4" width="566.690" height="38" fill="#00766D"/><text x="1019.690" y="377" text-anchor="end" fill="white" font-size="21" font-weight="bold">92.90%</text><text x="1226" y="377" text-anchor="end" font-size="21" font-weight="bold">5,574</text>
+<text x="48" y="502" font-size="24" font-weight="700">右移 3 像素</text><text x="248" y="449" font-size="21">直接预测</text><rect x="465" y="423" rx="4" width="282.023" height="38" fill="#57718B"/><text x="735.023" y="449" text-anchor="end" fill="white" font-size="21" font-weight="bold">46.23%</text><text x="1226" y="449" text-anchor="end" font-size="21" font-weight="bold">2,774</text>
+<text x="248" y="501" font-size="21">居中至 13.5</text><rect x="465" y="475" rx="4" width="545.442" height="38" fill="#B56125"/><text x="998.442" y="501" text-anchor="end" fill="white" font-size="21" font-weight="bold">89.42%</text><text x="1226" y="501" text-anchor="end" font-size="21" font-weight="bold">5,365</text>
+<text x="248" y="553" font-size="21">居中至 14</text><rect x="465" y="527" rx="4" width="566.690" height="38" fill="#00766D"/><text x="1019.690" y="553" text-anchor="end" fill="white" font-size="21" font-weight="bold">92.90%</text><text x="1226" y="553" text-anchor="end" font-size="21" font-weight="bold">5,574</text>
+<rect x="48" y="636" width="1184" height="98" rx="7" fill="#EDF6F4"/><rect x="48" y="636" width="6" height="98" fill="#00766D"/>
+<text x="75" y="675" font-size="23" font-weight="bold" fill="#00594F">答对总数相同，仍有 8 张图的预测类别发生变化</text>
+<text x="75" y="711" font-size="20">比较原图直接预测与右移后居中至 14 的结果，3 张由对变错，3 张由错变对，另 2 张换成了其他错误类别。</text>
+</g></svg>

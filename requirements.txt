@@ -1,0 +1,5 @@
+# CPU 推理和验证。安装 CPU 版 PyTorch 的命令见 README。
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.4.6
+Pillow==13.0.0
